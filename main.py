@@ -24,6 +24,14 @@ def main_page(page: ft.Page):
             task_field.read_only = True
 
         save_button = ft.IconButton(icon=ft.Icons.SAVE, on_click=save_edit)
+        def  delete_task(_):
+            main_db.delete_task(task_id)
+            load_tasks()
+            page.update()
+        delete_button = ft.IconButton(icon=ft.Icons.DELETE, icon_color=ft.Colors.RED, on_click=delete_task)
+
+
+
 
         def enable_edit(_):
             if task_field.read_only == True:
@@ -33,7 +41,7 @@ def main_page(page: ft.Page):
 
         edit_button = ft.IconButton(icon=ft.Icons.EDIT, on_click=enable_edit)
 
-        return ft.Row([checkbox, task_field, edit_button, save_button])
+        return ft.Row([checkbox, task_field, edit_button, save_button, delete_button])
 
     def toggle_task(task_id, is_completed):
         main_db.update_task(task_id=task_id, completed=int(is_completed))
@@ -59,6 +67,8 @@ def main_page(page: ft.Page):
         ft.ElevatedButton('В работе', on_click=lambda e: set_filter('uncompleted')),
         ft.ElevatedButton('Готово ✅', on_click=lambda e: set_filter('completed'))
     ], alignment=ft.MainAxisAlignment.SPACE_EVENLY)
+
+
 
     row_main = ft.Row([task_input, add_task_button])
 
