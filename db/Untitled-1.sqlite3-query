@@ -1,6 +1,0 @@
--- database: ./todo.db
-
-SELECT * FROM tasks;
-
-
-ALTER TABLE tasks ADD COLUMN completed INTEGER DEFAULT 0;

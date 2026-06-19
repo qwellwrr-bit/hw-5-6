@@ -5,5 +5,4 @@ venv/
 .env
 .vscode/
 .idea/
-db/todo.db
-db.sqlite
+db/BUY.db

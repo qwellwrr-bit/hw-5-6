@@ -1,20 +1,19 @@
-create_table = """CREATE TABLE IF NOT EXISTS tasks(
+create_table = """CREATE TABLE IF NOT EXISTS buy(
                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                   task TEXT NOT NULL,
+                   buy TEXT NOT NULL,
                    completed INTEGER DEFAULT 0
                    )"""
 
 #CRUD - CREATE- READ - UPDATE - DELETE
 
-insert_task= "INSERT INTO tasks (task) VALUES (?)"
+insert_buy= "INSERT INTO buy (buy) VALUES (?)"
 
-select_tasks = "SELECT id, task, completed FROM tasks"
+select_buy = "SELECT id, buy, completed FROM buy"
 
-select_tasks_completed = 'SELECT id, task, completed FROM tasks WHERE completed = 1'
-select_tasks_uncompleted = 'SELECT id, task, completed FROM tasks WHERE completed = 0'
+select_buy_completed = 'SELECT id, buy, completed FROM buy  WHERE completed = 1'
+select_buy_uncompleted = 'SELECT id, buy, completed FROM buy WHERE completed = 0'
 
-update_task = " UPDATE tasks SET task = ? WHERE = id ?"
+update_buy = " UPDATE buy SET buy = ? WHERE = id ?"
 
-delete_task = "DELETE FROM tasks WHERE id = ?"
+delete_buy = "DELETE FROM buy WHERE id = ?"
 
-autoclean_tasks = "DELETE FROM tasks WHERE completed = 1"
