@@ -58,7 +58,16 @@ def delete_task(task_id):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
 
-    cursor.execute('DELETE FROM tasks WHERE id = ?', (task_id,))
+    cursor.execute(queries.delete_task, (task_id,))
     conn.commit()
     conn.close()
+
+def autoclean_task():
+    conn = sqlite3.connect(path_db)
+    cursor = conn.cursor()
+
+    cursor.execute(queries.autoclean_tasks)
+    conn.commit()
+    cursor.close()
+
     

@@ -31,8 +31,6 @@ def main_page(page: ft.Page):
         delete_button = ft.IconButton(icon=ft.Icons.DELETE, icon_color=ft.Colors.RED, on_click=delete_task)
 
 
-
-
         def enable_edit(_):
             if task_field.read_only == True:
                 task_field.read_only = False
@@ -61,18 +59,24 @@ def main_page(page: ft.Page):
         nonlocal filter_type
         filter_type = filter_value
         load_tasks()
+    def autoclean_task(_):
+        main_db.autoclean_task()
+        load_tasks()
+        page.update()
 
     filter_buttons = ft.Row([
         ft.ElevatedButton('Все задачи', on_click=lambda e: set_filter('all')),
         ft.ElevatedButton('В работе', on_click=lambda e: set_filter('uncompleted')),
         ft.ElevatedButton('Готово ✅', on_click=lambda e: set_filter('completed'))
     ], alignment=ft.MainAxisAlignment.SPACE_EVENLY)
+    clean_button = ft.ElevatedButton("Очистить выполненные", icon=ft.Icons.CLEANING_SERVICES, on_click=autoclean_task)
+
 
 
 
     row_main = ft.Row([task_input, add_task_button])
 
-    page.add(row_main, filter_buttons, task_list)
+    page.add(row_main, filter_buttons, clean_button, task_list)
     load_tasks()    
 
 if __name__ == "__main__":

@@ -13,6 +13,8 @@ select_tasks = "SELECT id, task, completed FROM tasks"
 select_tasks_completed = 'SELECT id, task, completed FROM tasks WHERE completed = 1'
 select_tasks_uncompleted = 'SELECT id, task, completed FROM tasks WHERE completed = 0'
 
-update_task = " UPDATE tasks SET task = ? WHERE id ?"
+update_task = " UPDATE tasks SET task = ? WHERE = id ?"
 
 delete_task = "DELETE FROM tasks WHERE id = ?"
+
+autoclean_tasks = "DELETE FROM tasks WHERE completed = 1"
